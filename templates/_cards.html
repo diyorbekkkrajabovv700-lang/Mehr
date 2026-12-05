@@ -1,0 +1,18 @@
+{% for r in items %}
+<a href="{{ url_for('request_detail', req_id=r.id) }}" class="card req-card reveal" style="--i: {{ loop.index0 % 9 }}">
+  <div class="req-top">
+    <span class="chip">{{ CATEGORIES[r.category][1] }} {{ CATEGORIES[r.category][0] }}</span>
+    {% if r.urgency == 'high' %}<span class="badge badge-urgent"><i class="pulse-dot"></i>Shoshilinch</span>{% endif %}
+  </div>
+  <h3>{{ r.title }}</h3>
+  <p class="req-desc">{{ r.description[:140] }}{% if r.description|length > 140 %}…{% endif %}</p>
+  <div class="req-meta">
+    <span>📍 {{ r.region }}</span>
+    <span>{{ r.created_at|timeago }}</span>
+  </div>
+  <div class="req-foot">
+    <span class="status status-{{ r.status }}">{{ STATUS[r.status] }}</span>
+    <span class="muted small">{% if r.offer_count %}{{ r.offer_count }} ta ko'ngilli{% else %}Hali hech kim yo'q{% endif %}</span>
+  </div>
+</a>
+{% endfor %}

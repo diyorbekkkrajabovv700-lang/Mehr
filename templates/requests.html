@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}E'lonlar — Mehr{% endblock %}
+{% block content %}
+<section class="page-head container">
+  <h1 class="fade-up">Yordam so'rovlari</h1>
+  <p class="muted fade-up" style="--d:.08s">Filtrlang, toping va bog'laning. Har bir yordam muhim.</p>
+</section>
+
+<section class="container">
+  <form class="filters card fade-up" style="--d:.14s" id="filterForm" action="{{ url_for('requests_list') }}" method="get">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" name="q" value="{{ filters.q }}" placeholder="Qidirish: masalan, insulin, repetitor…" autocomplete="off">
+    </div>
+    <select name="category">
+      <option value="">Barcha toifalar</option>
+      {% for key, (label, icon) in CATEGORIES.items() %}
+        <option value="{{ key }}" {% if filters.category == key %}selected{% endif %}>{{ icon }} {{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="region">
+      <option value="">Barcha hududlar</option>
+      {% for r in REGIONS %}<option {% if filters.region == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+    <select name="status">
+      <option value="">Faol (ochiq + jarayonda)</option>
+      {% for key, label in STATUS.items() %}
+        <option value="{{ key }}" {% if filters.status == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="btn btn-primary">Qidirish</button></noscript>
+  </form>
+
+  <p class="result-count muted" id="resultCount">{{ items|length }} ta e'lon topildi</p>
+
+  <div class="grid" id="results">{% include "_cards.html" %}</div>
+  <div class="empty {% if items %}hidden{% endif %}" id="emptyState">
+    <div class="empty-icon">🔍</div>
+    <h3>Hech narsa topilmadi</h3>
+    <p class="muted">Filtrlarni o'zgartirib ko'ring yoki o'zingiz e'lon joylang.</p>
+    <a href="{{ url_for('new_request') }}" class="btn btn-primary">E'lon joylash</a>
+  </div>
+</section>
+{% endblock %}

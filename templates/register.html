@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ro'yxatdan o'tish — Mehr{% endblock %}
+{% block content %}
+<section class="auth container">
+  <form method="post" class="card form auth-card fade-up">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <h1>Ro'yxatdan o'tish</h1>
+    <p class="muted">Bir daqiqa — va siz jamoamizdasiz.</p>
+    <label class="field"><span>Ismingiz</span><input name="name" required maxlength="60" value="{{ form.name or '' }}" autocomplete="name"></label>
+    <label class="field"><span>Email</span><input type="email" name="email" required value="{{ form.email or '' }}" autocomplete="email"></label>
+    <div class="field-row">
+      <label class="field"><span>Telefon <i class="muted">(ixtiyoriy)</i></span><input name="phone" maxlength="30" value="{{ form.phone or '' }}" placeholder="+998…" autocomplete="tel"></label>
+      <label class="field"><span>Hudud</span>
+        <select name="region">
+          <option value="">Tanlang…</option>
+          {% for r in REGIONS %}<option {% if form.region == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <label class="field">
+      <span>Parol</span>
+      <input type="password" name="password" required minlength="6" autocomplete="new-password" id="pw">
+      <div class="pw-meter"><i id="pwBar"></i></div>
+    </label>
+    <button class="btn btn-primary btn-block btn-lg">Ro'yxatdan o'tish</button>
+    <p class="muted small center">Hisobingiz bormi? <a href="{{ url_for('login', next=request.args.get('next')) }}">Kirish</a></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Yordam so'rash — Mehr{% endblock %}
+{% block content %}
+<section class="container narrow">
+  <div class="page-head">
+    <h1 class="fade-up">Yordam so'rash</h1>
+    <p class="muted fade-up" style="--d:.08s">Aniq va qisqa yozing — shunda sizga tezroq yordam berishadi.</p>
+  </div>
+
+  <form method="post" class="card form fade-up" style="--d:.14s" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <label class="field">
+      <span>Sarlavha</span>
+      <input name="title" maxlength="120" required value="{{ form.title or '' }}" placeholder="Masalan: Keksa onaxonga oziq-ovqat yetkazib berish kerak" data-count>
+      <small class="counter-hint"></small>
+    </label>
+
+    <div class="field">
+      <span>Toifa</span>
+      <div class="cat-pick">
+        {% for key, (label, icon) in CATEGORIES.items() %}
+          <label class="pick">
+            <input type="radio" name="category" value="{{ key }}" {% if form.category == key %}checked{% endif %} required>
+            <span>{{ icon }} {{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <label class="field">
+      <span>Batafsil tavsif</span>
+      <textarea name="description" rows="6" maxlength="2000" required placeholder="Nima kerak, qachon, qayerga? Qancha aniq yozsangiz, shuncha yaxshi." data-count>{{ form.description or '' }}</textarea>
+      <small class="counter-hint"></small>
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Hudud</span>
+        <select name="region" required>
+          <option value="">Tanlang…</option>
+          {% for r in REGIONS %}<option {% if form.region == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>Muhimlik</span>
+        <select name="urgency">
+          {% for key, label in URGENCY.items() %}
+            <option value="{{ key }}" {% if (form.urgency or 'normal') == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Aloqa (telefon yoki Telegram)</span>
+      <input name="contact" maxlength="100" required value="{{ form.contact or '' }}" placeholder="+998 90 123 45 67 yoki @username">
+      <small class="muted">Faqat yordam taklif qilganlarga ko'rinadi.</small>
+    </label>
+
+    <button class="btn btn-primary btn-lg btn-block">E'lonni joylash</button>
+  </form>
+</section>
+{% endblock %}

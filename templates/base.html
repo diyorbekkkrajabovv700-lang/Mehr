@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Mehr — o'zaro yordam platformasi{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.2.3.6.3.8 0 .7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
+        </span>
+        Mehr
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menyu"><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="{{ url_for('requests_list') }}" class="{% if request.endpoint == 'requests_list' %}active{% endif %}">E'lonlar</a>
+        <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">Qanday ishlaydi</a>
+        {% if current_user %}
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('admin_panel') }}" class="{% if request.endpoint == 'admin_panel' %}active{% endif %}">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('profile') }}" class="{% if request.endpoint == 'profile' %}active{% endif %}">Kabinet</a>
+          <form action="{{ url_for('logout') }}" method="post" class="inline">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="link-btn">Chiqish</button>
+          </form>
+          <a href="{{ url_for('new_request') }}" class="btn btn-primary btn-sm">Yordam so'rash</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Kirish</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="toasts" id="toasts">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="toast toast-{{ cat }}">{{ msg }}<button class="toast-close" aria-label="Yopish">×</button></div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="{{ url_for('index') }}" class="logo logo-sm">Mehr</a>
+        <p class="muted">Bir-birimizga yordam beraylik. Kichik ezgulik ham katta o'zgarish yasaydi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('requests_list') }}">E'lonlar</a>
+        <a href="{{ url_for('about') }}">Qanday ishlaydi</a>
+        <a href="{{ url_for('new_request') }}">Yordam so'rash</a>
+      </div>
+      <p class="muted small">© {{ year }} Mehr. Favqulodda holatda <b>103</b> yoki <b>112</b> ga qo'ng'iroq qiling.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

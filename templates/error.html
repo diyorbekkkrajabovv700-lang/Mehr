@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — Mehr{% endblock %}
+{% block content %}
+<section class="container error-page">
+  <div class="error-code fade-up">{{ code }}</div>
+  <p class="lead fade-up" style="--d:.08s">{{ message }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary fade-up" style="--d:.16s">Bosh sahifaga</a>
+</section>
+{% endblock %}

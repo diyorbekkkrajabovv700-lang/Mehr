@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="container hero-inner">
+    <p class="eyebrow fade-up">O'zaro yordam platformasi</p>
+    <h1 class="fade-up" style="--d:.08s">Yordam kerakmi?<br><span class="grad-text" id="typeWord">Yoningizda odamlar bor.</span></h1>
+    <p class="lead fade-up" style="--d:.16s">Mehr — yordamga muhtoj insonlarni va yordam berishga tayyor ko'ngillilarni bog'laydi. Oziq-ovqat, dori, qon, transport yoki shunchaki maslahat — e'lon qoldiring yoki birovning duosini oling.</p>
+    <div class="hero-cta fade-up" style="--d:.24s">
+      <a href="{{ url_for('new_request') }}" class="btn btn-primary btn-lg magnetic">Yordam so'rash</a>
+      <a href="{{ url_for('requests_list') }}" class="btn btn-ghost btn-lg magnetic">Yordam berish →</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats container">
+  <div class="stat reveal"><b class="counter" data-target="{{ stats.total }}">0</b><span>Jami e'lonlar</span></div>
+  <div class="stat reveal" style="--i:1"><b class="counter" data-target="{{ stats.active }}">0</b><span>Faol so'rovlar</span></div>
+  <div class="stat reveal" style="--i:2"><b class="counter" data-target="{{ stats.helpers }}">0</b><span>Ko'ngillilar</span></div>
+  <div class="stat reveal" style="--i:3"><b class="counter" data-target="{{ stats.resolved }}">0</b><span>Hal qilingan</span></div>
+</section>
+
+<section class="section container">
+  <div class="section-head reveal">
+    <h2>Qanday yordam kerak bo'lishi mumkin</h2>
+    <p class="muted">Toifani tanlang — shu yo'nalishdagi e'lonlarni ko'rasiz.</p>
+  </div>
+  <div class="cat-grid">
+    {% for key, (label, icon) in CATEGORIES.items() %}
+      <a href="{{ url_for('requests_list', category=key) }}" class="cat reveal tilt" style="--i: {{ loop.index0 }}">
+        <span class="cat-icon">{{ icon }}</span>
+        <span>{{ label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head row reveal">
+    <div>
+      <h2>So'nggi e'lonlar</h2>
+      <p class="muted">Kimdir aynan hozir sizning yordamingizni kutmoqda.</p>
+    </div>
+    <a href="{{ url_for('requests_list') }}" class="btn btn-ghost">Barchasi →</a>
+  </div>
+  {% if latest %}
+    <div class="grid">{% with items = latest %}{% include "_cards.html" %}{% endwith %}</div>
+  {% else %}
+    <div class="empty reveal">
+      <div class="empty-icon">🌱</div>
+      <h3>Hozircha e'lonlar yo'q</h3>
+      <p class="muted">Birinchi bo'lib e'lon joylang yoki do'stlaringizga platforma haqida ayting.</p>
+      <a href="{{ url_for('new_request') }}" class="btn btn-primary">E'lon joylash</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="section container">
+  <div class="steps">
+    <div class="step reveal"><span class="step-n">01</span><h3>E'lon qoldiring</h3><p class="muted">Nima kerakligini, qayerdaligingizni va qanchalik shoshilinchligini yozing.</p></div>
+    <div class="step reveal" style="--i:1"><span class="step-n">02</span><h3>Ko'ngilli topiladi</h3><p class="muted">Yordam berishga tayyor odam "Yordam beraman" tugmasini bosadi va aloqangizni ko'radi.</p></div>
+    <div class="step reveal" style="--i:2"><span class="step-n">03</span><h3>Muammo hal bo'ladi</h3><p class="muted">Yordam olganingizdan so'ng e'lonni "hal qilindi" deb belgilang.</p></div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="cta-band reveal">
+    <h2>Bugun kimgadir yordam bering</h2>
+    <p>Bir soatlik vaqtingiz kimningdir butun haftasini o'zgartirishi mumkin.</p>
+    <a href="{{ url_for('requests_list') }}" class="btn btn-light btn-lg magnetic">E'lonlarni ko'rish</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Kabinet — Mehr{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="profile-head card fade-up">
+    <span class="avatar avatar-lg">{{ current_user.name[:1]|upper }}</span>
+    <div>
+      <h1>{{ current_user.name }}</h1>
+      <p class="muted">{{ current_user.email }}{% if current_user.region %} · {{ current_user.region }}{% endif %}</p>
+    </div>
+    <div class="profile-stats">
+      <div><b class="counter" data-target="{{ my_requests|length }}">0</b><span>E'lonlarim</span></div>
+      <div><b class="counter" data-target="{{ my_help|length }}">0</b><span>Yordam berdim</span></div>
+    </div>
+  </div>
+
+  <div class="tabs fade-up" style="--d:.1s" role="tablist">
+    <button class="tab active" data-tab="mine" role="tab">Mening e'lonlarim</button>
+    <button class="tab" data-tab="help" role="tab">Men yordam beryotganlar</button>
+    <span class="tab-ink"></span>
+  </div>
+
+  <div class="tab-panel active" id="tab-mine">
+    {% if my_requests %}
+      <div class="grid">{% with items = my_requests %}{% include "_cards.html" %}{% endwith %}</div>
+    {% else %}
+      <div class="empty"><div class="empty-icon">📝</div><h3>Hali e'lon joylamagansiz</h3>
+        <a href="{{ url_for('new_request') }}" class="btn btn-primary">Yordam so'rash</a></div>
+    {% endif %}
+  </div>
+  <div class="tab-panel" id="tab-help">
+    {% if my_help %}
+      <div class="grid">{% with items = my_help %}{% include "_cards.html" %}{% endwith %}</div>
+    {% else %}
+      <div class="empty"><div class="empty-icon">🤲</div><h3>Hali hech kimga yordam taklif qilmagansiz</h3>
+        <a href="{{ url_for('requests_list') }}" class="btn btn-primary">E'lonlarni ko'rish</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
